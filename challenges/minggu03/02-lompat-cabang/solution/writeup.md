@@ -1,0 +1,3 @@
+# Writeup Konseptual — Lompat Cabang
+
+Fungsi `cek_lisensi` mensyaratkan input minimal 8 karakter, lalu membandingkan hash FNV-1a 64-bit dari input dengan sebuah konstanta. Karena hash bersifat satu arah, mencari input yang cocok tidak praktis. Namun isi arsip didekripsi oleh `buka_arsip` hanya dari data konstan, tanpa bergantung pada input. Pendekatan dinamisnya adalah memasang breakpoint di `cek_lisensi`, menjalankan `finish` agar berhenti di `main` tepat sebelum `test eax, eax`, mengubah `rax` menjadi `1`, lalu melanjutkan eksekusi sehingga cabang sukses memanggil `buka_arsip` dan mencetak flag.

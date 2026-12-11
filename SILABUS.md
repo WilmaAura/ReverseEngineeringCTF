@@ -122,4 +122,8 @@
 | 2 | `00-lab-c-ke-asm` | Lab pemetaan C ke assembly x86-64 (`-O0`, `-O2`, `gcc -S`). | Tersedia |
 | 2 | `01-gerbang-register` | Analisis fungsi validasi aritmetika & percabangan sederhana di assembly x86-64 (`objdump -d -M intel`). | Tersedia |
 | 2 | `02-sandi-loop` | Analisis loop transformasi karakter sederhana dari assembly untuk membalik logika validasi. | Tersedia |
-| 3–8 | — | Soal sesuai topik masing-masing minggu. | Belum dibuat |
+| 3 | `00-lab-gdb-dasar` | Lab breakpoint (simbol & alamat PIE), stepping, inspeksi register/memori, dan manipulasi nilai runtime. | Tersedia |
+| 3 | `01-intip-memori` | Membaca nilai pembanding yang dirakit saat runtime dari argumen `memcmp` sebelum dihapus. | Tersedia |
+| 3 | `02-lompat-cabang` | Melewati validasi hash satu arah dengan memodifikasi nilai return di debugger. | Tersedia |
+| 3 | `03-tangkap-dekripsi` | Binary PIE `stripped`: menemukan file lingkungan lewat syscall `openat`, lalu menangkap hasil dekripsi di heap. | Tersedia |
+| 4–8 | — | Soal sesuai topik masing-masing minggu. | Belum dibuat |

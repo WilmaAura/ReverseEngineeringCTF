@@ -21,10 +21,15 @@ Rincian kurikulum lengkap ada di [SILABUS.md](SILABUS.md).
 │   │   ├── 00-lab-elf-dasar/
 │   │   ├── 01-catatan-rahasia/
 │   │   └── 02-brankas-byte/
-│   └── minggu02/
-│       ├── 00-lab-c-ke-asm/
-│       ├── 01-gerbang-register/
-│       └── 02-sandi-loop/
+│   ├── minggu02/
+│   │   ├── 00-lab-c-ke-asm/
+│   │   ├── 01-gerbang-register/
+│   │   └── 02-sandi-loop/
+│   └── minggu03/
+│       ├── 00-lab-gdb-dasar/
+│       ├── 01-intip-memori/
+│       ├── 02-lompat-cabang/
+│       └── 03-tangkap-dekripsi/
 └── Executables/               # Kumpulan binary Windows PE (CTF_Level1-13, RunMe_CTF)
 ```
 
@@ -62,11 +67,19 @@ Folder berawalan `00-lab-*` adalah lab pengantar tanpa flag. Isinya binary untuk
 | [01-gerbang-register](challenges/minggu02/01-gerbang-register) | Validasi aritmetika register dan percabangan bertingkat | `objdump -d -M intel`, `nm` |
 | [02-sandi-loop](challenges/minggu02/02-sandi-loop) | Loop transformasi karakter (XOR berbasis indeks dan offset) beserta inversnya | `objdump -d -M intel`, `objdump -s`, `python3` |
 
+### Minggu 3: Dynamic Analysis dengan GDB dan pwndbg
+
+| Soal | Topik | Tool Utama |
+|------|-------|------------|
+| [00-lab-gdb-dasar](challenges/minggu03/00-lab-gdb-dasar) | Breakpoint simbol dan alamat PIE, stepping, inspeksi register/stack/heap, manipulasi nilai runtime | `gdb`, `pwndbg` |
+| [01-intip-memori](challenges/minggu03/01-intip-memori) | Membaca nilai pembanding yang dirakit saat runtime dari argumen `memcmp` | `gdb`, `objdump`, `ltrace` |
+| [02-lompat-cabang](challenges/minggu03/02-lompat-cabang) | Membelokkan cabang validasi hash dengan mengubah nilai return di `rax` | `gdb`, `objdump`, `nm` |
+| [03-tangkap-dekripsi](challenges/minggu03/03-tangkap-dekripsi) | Binary PIE `stripped`: mengamati syscall, lalu menangkap hasil dekripsi di heap sebelum dihapus | `gdb`, `strace`, `objdump` |
+
 ### Rencana Minggu Berikutnya
 
 | Minggu | Topik |
 |--------|-------|
-| 3 | Dynamic analysis dengan GDB dan pwndbg |
 | 4 | Static analysis dan decompilation dengan Ghidra |
 | 5 | Struktur data, pointer, dan algoritma umum CTF |
 | 6 | Anti-debugging sederhana dan binary patching |
@@ -90,7 +103,7 @@ sudo pacman -S gcc make binutils gdb python
 | Minggu | Tool | Perintah |
 |--------|------|----------|
 | 1, 3 | `strace`, `ltrace` | `sudo pacman -S strace ltrace` |
-| 3 | `pwndbg` | `sudo pacman -S pwndbg` |
+| 3 | `pwndbg` | `sudo pacman -S pwndbg` (jalankan dengan perintah `pwndbg ./binary`) |
 | 4-8 | Ghidra | `sudo pacman -S ghidra` |
 | 7 | UPX (opsional) | `sudo pacman -S upx` |
 | 8 | Z3 untuk Python | `sudo pacman -S python-z3` |
