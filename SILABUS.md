@@ -4,8 +4,9 @@
 - **Target**: Pemula (memahami dasar pemrograman, belum paham assembly) menuju kemampuan menyelesaikan soal RE CTF tingkat *easy* hingga *medium* di **Linux x86-64**.
 - **Durasi**: 8 minggu, ~6 jam/minggu (~2 jam materi, ~3 jam praktik & soal, ~1 jam catatan/review).
 - **Struktur Folder**:
-  - File repo yang sudah ada (`Executables/`, `src/`, `README.md`, dll.) dibiarkan utuh.
-  - Soal kurikulum ini akan dibuat di `challenges/mingguXX/<nama-soal>/` dengan format `README.md`, `dist/`, `src/`, `HINTS.md`, dan `solution/`.
+  - Soal kurikulum berada di `challenges/mingguXX/<nama-soal>/` dengan format `README.md`, `dist/`, `src/`, `HINTS.md`, dan `solution/`.
+  - Folder berawalan `00-lab-*` adalah lab pengantar tanpa flag.
+  - Folder `Executables/` berisi binary Windows PE tambahan dan terpisah dari kurikulum ELF ini.
 
 ---
 
@@ -111,9 +112,14 @@
 
 ---
 
-## Rencana Soal Minggu 1 & 2 (Menunggu Persetujuan)
-Setelah silabus disetujui, 4 soal awal akan dibuat pada struktur `challenges/mingguXX/<nama-soal>/`:
-1. **Minggu 1 — `01-catatan-rahasia`**: Triage ELF dasar (`file`, `strings`, `readelf`) — satu-satunya soal dengan flag yang dapat ditemukan lewat `strings`.
-2. **Minggu 1 — `02-brankas-byte`**: Ekstraksi dan decoding data statis non-plaintext dari section `.rodata` (tidak terlihat di `strings`).
-3. **Minggu 2 — `01-gerbang-register`**: Analisis fungsi validasi aritmetika & percabangan sederhana di assembly x86-64 (`objdump -d -M intel`).
-4. **Minggu 2 — `02-sandi-loop`**: Analisis loop transformasi karakter sederhana dari assembly untuk membalik logika validasi.
+## Status Soal
+
+| Minggu | Folder | Deskripsi | Status |
+|--------|--------|-----------|--------|
+| 1 | `00-lab-elf-dasar` | Lab inspeksi metadata ELF, section, dan simbol (`stripped` vs `unstripped`). | Tersedia |
+| 1 | `01-catatan-rahasia` | Triage ELF dasar (`file`, `strings`, `readelf`); satu-satunya soal dengan flag yang dapat ditemukan lewat `strings`. | Tersedia |
+| 1 | `02-brankas-byte` | Ekstraksi dan decoding data statis non-plaintext dari section `.rodata` (tidak terlihat di `strings`). | Tersedia |
+| 2 | `00-lab-c-ke-asm` | Lab pemetaan C ke assembly x86-64 (`-O0`, `-O2`, `gcc -S`). | Tersedia |
+| 2 | `01-gerbang-register` | Analisis fungsi validasi aritmetika & percabangan sederhana di assembly x86-64 (`objdump -d -M intel`). | Tersedia |
+| 2 | `02-sandi-loop` | Analisis loop transformasi karakter sederhana dari assembly untuk membalik logika validasi. | Tersedia |
+| 3–8 | — | Soal sesuai topik masing-masing minggu. | Belum dibuat |
